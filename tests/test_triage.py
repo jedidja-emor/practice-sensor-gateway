@@ -156,6 +156,7 @@ def test_ground_truth_confusion_matrix() -> None:
     assert report.unlabelled_nodes == 1
     assert report.agreement_rate == 0.5
     assert report.recall == 0.5
+    assert report.false_positive_rate == 0.5
     assert report.mean_isolation_score_false_negatives == 0.9
     assert {d.label: d.detection_rate for d in report.per_label}["Wormhole Attack"] == 0.0
 

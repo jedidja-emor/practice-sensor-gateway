@@ -6,7 +6,12 @@ nine attack / failure classes). We reduce it to a binary truth:
     actual anomaly   := label != "Normal"
     predicted anomaly := health != HEALTHY or security != CLEAR
 
-This is a **diagnostic, not an accuracy score**. Most labelled attacks
+This is a **diagnostic, not an accuracy score**. Always read recall together
+with ``false_positive_rate``: a rule set that flags everything has perfect
+recall and is useless. On the full Kaggle CSV the default rules flag 6,698 of
+6,700 nodes (recall 0.9998, false-positive rate 0.9996), because every
+feature has the same mean for every label - the labels carry no signal the
+measurements could reveal. Most labelled attacks
 (wormhole, sinkhole, sybil, selective forwarding) are routing behaviours that
 per-node thresholds cannot observe, and the dataset appears synthetic, so
 weak agreement is expected. The per-label detection rates show which attack
@@ -52,6 +57,7 @@ class GroundTruthReport:
     precision: float | None = None
     recall: float | None = None
     false_negative_rate: float | None = None
+    false_positive_rate: float | None = None
     isolation_scored_nodes: int = 0
     mean_isolation_score_false_negatives: float | None = None
     per_label: list[LabelDetection] = field(default_factory=list)
@@ -125,6 +131,7 @@ def compare_with_ground_truth(
         precision=_ratio(tp, tp + fp),
         recall=_ratio(tp, tp + fn),
         false_negative_rate=_ratio(fn, tp + fn),
+        false_positive_rate=_ratio(fp, fp + tn),
         isolation_scored_nodes=isolation_scored,
         mean_isolation_score_false_negatives=mean_fn_iso,
         per_label=per_label,

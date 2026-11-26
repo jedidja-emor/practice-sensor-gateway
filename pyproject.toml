@@ -27,3 +27,5 @@ include = ["sensor_gateway*"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
+# Starlette deprecates httpx in its TestClient; harmless for this suite.
+filterwarnings = ["ignore:Using .httpx. with .starlette.testclient. is deprecated:Warning"]
