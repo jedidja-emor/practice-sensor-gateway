@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Raw Kaggle downloads stay out of Git; only data/sensor_sample_500.csv is committed.
+data/raw/
+data/*.zip
+sensor_network_anomaly_dataset.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
